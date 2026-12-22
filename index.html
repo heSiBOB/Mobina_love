@@ -8,311 +8,320 @@
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap');
 
-:root{
- --bg:#080817;
- --purple:#a77bff;
- --pink:#ff8fbd;
- --gold:#e8c98c;
- --white:#fff8ff;
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
 }
 
-*{box-sizing:border-box}
-
-html{scroll-behavior:smooth}
-
-body{
- margin:0;
- background:var(--bg);
- color:var(--white);
- font-family:'Vazirmatn',Tahoma,sans-serif;
- overflow-x:hidden;
+body {
+    font-family: 'Vazirmatn', sans-serif;
+    background: #080817;
+    color: #fff;
+    line-height: 2;
+    overflow-x: hidden;
 }
 
-.stars{
- position:fixed;
- inset:0;
- pointer-events:none;
- z-index:0;
- background-image:
- radial-gradient(1px 1px at 10% 20%,white 99%,transparent),
- radial-gradient(1px 1px at 70% 40%,white 99%,transparent),
- radial-gradient(2px 2px at 30% 80%,#c9aaff 99%,transparent),
- radial-gradient(1px 1px at 90% 90%,white 99%,transparent);
- background-size:190px 190px;
- animation:twinkle 5s infinite alternate;
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(circle at 20% 20%, #48215c55, transparent 35%),
+      radial-gradient(circle at 80% 70%, #9b245544, transparent 35%);
+    z-index: -2;
 }
 
-@keyframes twinkle{
- from{opacity:.3}
- to{opacity:1}
+.stars {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: -1;
+    background-image:
+      radial-gradient(white 1px, transparent 1px),
+      radial-gradient(#e9a9ff 1px, transparent 1px);
+    background-size: 90px 90px, 130px 130px;
+    animation: stars 35s linear infinite;
+    opacity: .35;
 }
 
-.glow{
- position:fixed;
- width:280px;
- height:280px;
- border-radius:50%;
- filter:blur(110px);
- opacity:.18;
- pointer-events:none;
- z-index:0;
+@keyframes stars {
+    from { background-position: 0 0, 0 0; }
+    to { background-position: 500px 500px, -300px 300px; }
 }
 
-.glow.one{background:#7849ff;top:5%;right:-120px}
-.glow.two{background:#ff4d9d;bottom:5%;left:-130px}
-
-#intro{
- position:relative;
- z-index:1;
- min-height:100vh;
- display:flex;
- align-items:center;
- justify-content:center;
- text-align:center;
- padding:25px;
+button {
+    font-family: inherit;
+    cursor: pointer;
 }
 
-.intro-content{
- max-width:500px;
- animation:appear 1.5s ease;
+.hidden {
+    display: none !important;
 }
 
-@keyframes appear{
- from{opacity:0;transform:translateY(25px)}
- to{opacity:1;transform:translateY(0)}
+#intro {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 25px;
 }
 
-.small-title{
- color:var(--gold);
- letter-spacing:2px;
- font-size:12px;
+.intro-heart {
+    font-size: 75px;
+    animation: heartbeat 1.5s infinite;
 }
 
-.big-heart{
- font-size:75px;
- margin:25px 0;
- filter:drop-shadow(0 0 25px #ff5b9e);
- animation:heartbeat 2s infinite;
+@keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.15); }
 }
 
-@keyframes heartbeat{
- 0%,100%{transform:scale(1)}
- 50%{transform:scale(1.13)}
+#intro h1 {
+    font-size: clamp(32px, 8vw, 55px);
+    color: #ffb6d9;
+    margin: 15px 0;
 }
 
-h1{
- font-size:clamp(38px,10vw,58px);
- margin:10px 0;
- background:linear-gradient(90deg,#fff,#e4b7ff,#ff9fc9);
- -webkit-background-clip:text;
- color:transparent;
+#intro p {
+    color: #d7c6e7;
+    font-size: 14px;
 }
 
-.subtitle{
- color:#b9aecb;
- line-height:2.2;
- font-size:14px;
+.signature {
+    margin-top: 35px;
+    color: #e8c3d8;
+    font-size: 13px;
+    max-width: 400px;
 }
 
-button{
- font-family:inherit;
- cursor:pointer;
+.primary-btn {
+    margin-top: 30px;
+    padding: 13px 28px;
+    border: 1px solid #f5b5d5;
+    border-radius: 30px;
+    color: white;
+    background: linear-gradient(135deg, #9b3b76, #59336f);
+    box-shadow: 0 0 25px #e75ca555;
+    font-size: 15px;
 }
 
-.main-button{
- margin-top:25px;
- padding:13px 30px;
- border:1px solid #b995ff;
- border-radius:30px;
- color:white;
- background:linear-gradient(110deg,#7044bd,#bd579f);
- box-shadow:0 0 25px #9b75ff45;
- font-size:14px;
- transition:.3s;
+header {
+    text-align: center;
+    padding: 55px 20px 30px;
 }
 
-.main-button:active{transform:scale(.96)}
-
-#world{display:none;position:relative;z-index:1}
-
-header{
- text-align:center;
- padding:65px 20px 30px;
+header h1 {
+    color: #ffb8d7;
+    font-size: clamp(30px, 7vw, 45px);
 }
 
-header h2{
- font-size:36px;
- color:#f0d7ff;
- margin:12px;
+header p {
+    color: #cdbbdc;
+    font-size: 14px;
 }
 
-header p{color:#b8a9cc;font-size:13px}
-
-.container{
- max-width:850px;
- margin:auto;
- padding:15px;
+section {
+    width: min(900px, 92%);
+    margin: 25px auto;
+    padding: 25px 20px;
+    border: 1px solid #ffffff17;
+    border-radius: 22px;
+    background: #ffffff09;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 10px 40px #00000030;
 }
 
-.card{
- background:linear-gradient(145deg,#ffffff10,#ffffff05);
- border:1px solid #ffffff19;
- border-radius:22px;
- padding:24px;
- margin:20px 0;
- box-shadow:0 15px 40px #00000030;
- backdrop-filter:blur(12px);
+.section-title {
+    text-align: center;
+    color: #ffb6d8;
+    font-size: 23px;
+    margin-bottom: 20px;
 }
 
-.card h3{
- color:var(--gold);
- margin-top:0;
- font-size:19px;
+.letter {
+    white-space: pre-line;
+    text-align: center;
+    color: #f3e5f1;
+    font-size: 15px;
+    line-height: 2.5;
 }
 
-.card p{
- color:#d5cde2;
- line-height:2.2;
- font-size:14px;
+.box-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 14px;
 }
 
-.letter{
- white-space:pre-line;
- text-align:right;
+.secret-box {
+    border: 1px solid #d88cb955;
+    border-radius: 16px;
+    padding: 20px 12px;
+    background: linear-gradient(145deg, #542d5d88, #25203d);
+    color: white;
+    font-size: 15px;
+    transition: .3s;
 }
 
-.box-grid{
- display:grid;
- grid-template-columns:repeat(2,1fr);
- gap:13px;
- margin-top:20px;
+.secret-box:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 0 22px #d45e9c55;
 }
 
-.secret-box{
- min-height:125px;
- border:1px solid #b18bff55;
- border-radius:17px;
- background:linear-gradient(145deg,#9b75ff18,#ff80b512);
- padding:17px 10px;
- text-align:center;
- cursor:pointer;
- transition:.3s;
- display:flex;
- flex-direction:column;
- align-items:center;
- justify-content:center;
- gap:8px;
+.message {
+    display: none;
+    white-space: pre-line;
+    text-align: center;
+    line-height: 2.4;
+    padding: 20px 10px 5px;
+    color: #f8ddeb;
+    font-size: 14px;
 }
 
-.secret-box:active{transform:scale(.96)}
-
-.secret-box .icon{font-size:30px}
-.secret-box b{font-size:13px;color:#f2dfff}
-.secret-box small{font-size:11px;color:#bba9d0}
-
-.secret-content{
- display:none;
- margin-top:15px;
- padding:15px;
- background:#ffffff0b;
- border-radius:14px;
- color:#eadcf8;
- line-height:2;
- font-size:13px;
+.message.show {
+    display: block;
+    animation: appear .5s ease;
 }
 
-.secret-box.open .secret-content{display:block}
-
-.reason-grid{
- display:grid;
- grid-template-columns:repeat(3,1fr);
- gap:9px;
- margin-top:15px;
+@keyframes appear {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
 }
 
-.reason{
- min-height:75px;
- border:1px solid #d5a5ff55;
- background:#ffffff0b;
- border-radius:13px;
- color:#f3dfff;
- font-family:inherit;
- font-size:12px;
- padding:8px;
+.reasons {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 12px;
 }
 
-.reason span{display:none}
-.reason.open span{display:block}
-.reason.open b{display:none}
-
-.gallery{
- display:grid;
- grid-template-columns:repeat(2,1fr);
- gap:12px;
+.reason {
+    min-height: 75px;
+    padding: 12px;
+    border: 1px solid #e8a4c455;
+    border-radius: 14px;
+    background: #392344;
+    color: #fff;
+    font-size: 14px;
 }
 
-.photo{
- aspect-ratio:1/1;
- border:1px dashed #b18bff77;
- background:#ffffff08;
- border-radius:16px;
- display:flex;
- justify-content:center;
- align-items:center;
- color:#a99bbd;
- font-size:13px;
- text-align:center;
- padding:10px;
+.reason span {
+    display: none;
+    margin-top: 7px;
+    color: #ffc2df;
 }
 
-.timeline{
- border-right:2px solid #a77cff77;
- padding-right:20px;
+.reason.open span {
+    display: block;
 }
 
-.event{
- margin:22px 0;
- position:relative;
+.story-card {
+    border-right: 3px solid #e58dbb;
+    padding: 12px 15px;
+    margin: 18px 0;
+    background: #ffffff08;
+    border-radius: 10px;
 }
 
-.event:before{
- content:"";
- position:absolute;
- right:-27px;
- top:7px;
- width:10px;
- height:10px;
- border-radius:50%;
- background:var(--pink);
- box-shadow:0 0 12px var(--pink);
+.story-card h3 {
+    color: #ffc0dc;
+    font-size: 17px;
+    margin-bottom: 5px;
 }
 
-.counter{
- font-size:30px;
- color:#f5c8df;
- text-align:center;
- margin:20px 0;
+.story-card p {
+    color: #e7dce9;
+    font-size: 14px;
+    white-space: pre-line;
 }
 
-.music-button{
- border:1px solid #bd9aff;
- background:#ffffff0b;
- color:white;
- border-radius:30px;
- padding:12px 25px;
+.counter {
+    text-align: center;
+    padding: 20px 5px;
 }
 
-footer{
- text-align:center;
- color:#bbaacb;
- padding:35px 10px;
- font-size:12px;
- line-height:2.5;
+.counter-number {
+    font-size: clamp(35px, 10vw, 55px);
+    color: #ffb4d7;
+    font-weight: 800;
 }
 
-@media(max-width:500px){
- .card{padding:19px}
- .reason-grid{grid-template-columns:repeat(3,1fr)}
+.counter-label {
+    color: #d9c5e1;
+}
+
+.counter-details {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.time-unit {
+    min-width: 65px;
+    padding: 10px;
+    border-radius: 12px;
+    background: #ffffff10;
+}
+
+.time-unit strong {
+    display: block;
+    color: #ffb6d9;
+    font-size: 20px;
+}
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+.photo-placeholder {
+    min-height: 150px;
+    border: 1px dashed #e6a5ca88;
+    border-radius: 14px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #cdb5d4;
+    background: #ffffff08;
+    text-align: center;
+    padding: 10px;
+}
+
+.photo-placeholder img {
+    width: 100%;
+    height: 100%;
+    min-height: 150px;
+    object-fit: cover;
+    border-radius: 13px;
+}
+
+.surprise {
+    text-align: center;
+    white-space: pre-line;
+    line-height: 2.5;
+    color: #f4dce9;
+    font-size: 14px;
+}
+
+.music-btn {
+    display: block;
+    margin: 15px auto 0;
+    border: 1px solid #e9a8cc;
+    background: #6b3b68;
+    color: white;
+    border-radius: 25px;
+    padding: 10px 25px;
+}
+
+footer {
+    text-align: center;
+    padding: 35px 15px;
+    color: #d7b6d0;
+    font-size: 13px;
 }
 </style>
 </head>
@@ -320,224 +329,268 @@ footer{
 <body>
 
 <div class="stars"></div>
-<div class="glow one"></div>
-<div class="glow two"></div>
 
-<section id="intro">
- <div class="intro-content">
-  <div class="small-title">A WORLD MADE JUST FOR YOU</div>
-  <div class="big-heart">❤️</div>
-  <h1>مبینا</h1>
-  <p class="subtitle">
-   بعضی آدم‌ها فقط وارد زندگی نمی‌شوند؛
-   دنیای آدم را قشنگ‌تر می‌کنند.
-   <br>
-   اینجا گوشه‌ای از دنیای من برای توست.
-  </p>
-  <button class="main-button" onclick="enterWorld()">
-   ورود به دنیای من و تو ✨
-  </button>
- </div>
-</section>
+<!-- صفحه ورود -->
+<div id="intro">
+    <div class="intro-heart">❤️</div>
+    <h1>دنیای مبینا</h1>
+    <p>یه گوشه‌ی کوچیک از دنیای من، برای تو...</p>
 
-<div id="world">
-
-<header>
- <div class="small-title">WELCOME TO YOUR WORLD</div>
- <h2>دنیای مبینا ❤️</h2>
- <p>یک جای کوچک، برای یکی از قشنگ‌ترین آدم‌های دنیا</p>
-</header>
-
-<div class="container">
-
- <div class="card">
-  <h3>💌 نامه‌ای برای تو</h3>
-  <p class="letter">مبینای عزیزم...
-
-شاید فاصله بینمون زیاد باشه،
-اما این فاصله چیزی از ارزش بودنت کم نمی‌کنه.
-
-خوشحالم که تو رو توی زندگیم دارم.
-خوشحالم که امسال، سال اول باهم بودنمونه.
-
-امیدوارم روزهای قشنگ زیادی
-در انتظار هردومون باشه.
-
-این صفحه رو ساختم تا یه گوشه کوچیک
-از دنیای من، همیشه برای تو باشه.
-
-دوستت دارم ❤️</p>
- </div>
-
- <div class="card">
-  <h3>🎁 جعبه‌ی پیام‌های مخفی</h3>
-  <p>هر جعبه یک سورپرایز کوچک برای تو دارد. بازش کن...</p>
-
-  <div class="box-grid">
-
-   <div class="secret-box" onclick="toggleBox(this)">
-    <div class="icon">💗</div>
-    <b>۲۱ دلیل برای دوست داشتنت</b>
-    <small>۲۱ سورپرایز کوچک</small>
-    <div class="secret-content">
-     <div class="reason-grid" id="reasons"></div>
+    <div class="signature">
+        ساخته شده توسط اشک و خر شما
+        ( قربونتون برم بخوریمت جوجوو)🫶🫂🐥
     </div>
-   </div>
 
-   <div class="secret-box" onclick="toggleBox(this)">
-    <div class="icon">🌙</div>
-    <b>برای وقت دلتنگی</b>
-    <small>یک پیام مخصوص</small>
-    <div class="secret-content">
-     اینجا یک پیام از طرف تو قرار می‌گیرد...
-    </div>
-   </div>
-
-   <div class="secret-box" onclick="toggleBox(this)">
-    <div class="icon">🧸</div>
-    <b>وقتی ناراحتی</b>
-    <small>یک پیام برای لبخندت</small>
-    <div class="secret-content">
-     اینجا یک پیام از طرف تو قرار می‌گیرد...
-    </div>
-   </div>
-
-   <div class="secret-box" onclick="toggleBox(this)">
-    <div class="icon">☀️</div>
-    <b>وقتی خوشحالی</b>
-    <small>یک پیام برای لحظه‌های خوب</small>
-    <div class="secret-content">
-     اینجا یک پیام از طرف تو قرار می‌گیرد...
-    </div>
-   </div>
-
-   <div class="secret-box" onclick="toggleBox(this)">
-    <div class="icon">💌</div>
-    <b>یک حرف ناگفته</b>
-    <small>چیزی که شاید نشنیده باشی</small>
-    <div class="secret-content">
-     اینجا یک پیام از طرف تو قرار می‌گیرد...
-    </div>
-   </div>
-
-   <div class="secret-box" onclick="toggleBox(this)">
-    <div class="icon">✨</div>
-    <b>یک سورپرایز دیگر</b>
-    <small>برای یک روز خاص</small>
-    <div class="secret-content">
-     اینجا یک پیام از طرف تو قرار می‌گیرد...
-    </div>
-   </div>
-
-  </div>
- </div>
-
- <div class="card">
-  <h3>📸 قاب خاطرات ما</h3>
-  <p>اینجا عکس‌های قشنگمون رو کنار هم نگه می‌داریم.</p>
-  <div class="gallery">
-   <div class="photo">📷<br>خاطره‌ی اول</div>
-   <div class="photo">📷<br>خاطره‌ی دوم</div>
-   <div class="photo">📷<br>خاطره‌ی سوم</div>
-   <div class="photo">📷<br>خاطره‌ی چهارم</div>
-  </div>
- </div>
-
- <div class="card">
-  <h3>🌙 داستان ما</h3>
-  <p>چند لحظه از قصه‌ای که هنوز ادامه دارد...</p>
-  <div class="timeline">
-   <div class="event">
-    <b>اولین آشنایی</b>
-    <p>تاریخ و داستان اولین آشنایی‌مان اینجا قرار می‌گیرد.</p>
-   </div>
-   <div class="event">
-    <b>اولین خاطره خاص</b>
-    <p>یکی از خاطرات قشنگمان را اینجا می‌نویسیم.</p>
-   </div>
-   <div class="event">
-    <b>امروز</b>
-    <p>و قصه ما همچنان ادامه دارد...</p>
-   </div>
-  </div>
- </div>
-
- <div class="card">
-  <h3>⏳ زمان قصه‌ی ما</h3>
-  <p>از روزی که قصه‌مان شروع شد:</p>
-  <div class="counter" id="counter">به‌زودی...</div>
-  <p style="text-align:center">
-   با وارد کردن تاریخ شروع رابطه، این شمارشگر فعال می‌شود.
-  </p>
- </div>
-
- <div class="card" style="text-align:center">
-  <h3>🎂 یک سورپرایز مخصوص تو</h3>
-  <p>
-   یک قسمت اختصاصی برای روز تولدت؛
-   با یک پیام ویژه و یک غافلگیری.
-  </p>
-  <button class="main-button" onclick="birthday()">
-   سورپرایز من رو ببین ✨
-  </button>
-  <p id="surprise" style="display:none">
-   تولدت مبارک قشنگ‌ترین اتفاق زندگی من! ❤️
-  </p>
- </div>
-
- <div class="card" style="text-align:center">
-  <h3>🎵 موسیقی دنیای ما</h3>
-  <p>اینجا موسیقی اختصاصی‌مون قرار می‌گیره.</p>
-  <button class="music-button" onclick="musicMessage()">
-   ♫ پخش موسیقی
-  </button>
-  <p id="music-note" style="display:none">
-   موسیقی موردعلاقه‌مون رو بعداً اینجا اضافه می‌کنیم.
-  </p>
- </div>
-
+    <button class="primary-btn" onclick="enterSite()">
+        ورود به دنیای من و تو ❤️
+    </button>
 </div>
 
+<!-- محتوای اصلی -->
+<div id="main" class="hidden">
+
+<header>
+    <h1>دنیای مبینا ❤️</h1>
+    <p>خوش اومدی به دنیای خودمون، خانوم خوشگله!</p>
+</header>
+
+<!-- نامه -->
+<section>
+    <h2 class="section-title">💌 نامه‌ای برای تو</h2>
+
+    <div class="letter">مبینای عزیزم...
+
+مبینا مامان ❤️
+
+این اولین تولدیه که من تو زندگیت حضور دارم، خیلی دوسداشتم شرایط جوری بشه که امسال بتونم کنارت باشم، ولی متاسفانه امسال نشد، سال دیگه قول میدم پیشت باشم.
+
+تولدت مبارک دختر سفید مفید، تقریبا یکسالی میشه که پای خوشگلو گذاشتی تو زندگی من، خوشگل ترش کردی.
+
+سالگرد معماری بابات مبارک، هدیه‌ی نازنازی من ❤️</div>
+</section>
+
+<!-- جعبه‌های مخفی -->
+<section>
+    <h2 class="section-title">🎁 جعبه‌های مخفی</h2>
+
+    <div class="box-grid">
+
+        <button class="secret-box" onclick="toggleMessage('r21')">
+            💗 ۲۱ دلیل برای دوست داشتنت
+        </button>
+
+        <button class="secret-box" onclick="toggleMessage('miss')">
+            🫂 وقتی که ناراحتی و دلتنگی
+        </button>
+
+        <button class="secret-box" onclick="toggleMessage('happy')">
+            🐥 وقتی که خوشحالی
+        </button>
+
+        <button class="secret-box" onclick="toggleMessage('secret')">
+            💌 یک حرف ناگفته
+        </button>
+
+        <button class="secret-box" onclick="toggleMessage('surprise')">
+            🎀 یه سورپرایز مخصوص تو
+        </button>
+
+    </div>
+
+    <div id="r21" class="message">
+        <h3>۲۱ دلیل برای دوست داشتنت ❤️</h3>
+        <div class="reasons" id="reasons"></div>
+    </div>
+
+    <div id="miss" class="message">
+مبینا خانوم، مبینا خاتون،
+
+هروقت خر بازی در آوردم قهر بودیم، کافیه یه اشاره کنی اون گیفتو بفرستی من میام میشم سگت، قربونتم میرم و معذرت میخام ازت بابت کارم.
+
+دلتنگ نباش بوس بده🫶🐥
+    </div>
+
+    <div id="happy" class="message">
+منم خوشحال میشم اگه بوس ویدیو مسیجی بدی خانومی
+    </div>
+
+    <div id="secret" class="message">
+وقتی توی گروه اومدی و هی کل کل میشد و هی پشتت درمیومدم، یه روزی تو مدرسه دوستام میگفتن تورو از گروه حذف کنیم آرامش بیاد، نذاشتم ، حتی یه بار بهم گفتن حسام چرا کسلیسی ، و خب یکم دعوامون شد کسلیسیاشونو‌ آوردم جلوشون فهموندم کارم کسلیسی نیست اونا بدجوری الکی دعوا میگیرن، خانوم خوشگله
+    </div>
+
+    <div id="surprise" class="message">
+خانوم خوشگله! فکر کردی همه‌ی سورپرایزها همین بود؟ هنوز کلی خاطره و اتفاق قشنگ مونده که باید با هم بسازیم. این دنیا تازه شروع شده...
+
+سورپرایز خوشگلارو گذاشتم وقتی بیام پیشت، دو سه تا طلب داری ازم، یادم نمیره، این محدودیت جغرافیایی نمی‌ذاره کار زیادی بکنم.
+
+به محض اینکه پام برسه تهران میخورمت! 😂❤️🐥
+    </div>
+
+</section>
+
+<!-- داستان ما -->
+<section>
+    <h2 class="section-title">📖 داستان ما</h2>
+
+    <div class="story-card">
+        <h3>اولین آشنایی</h3>
+        <p>اولین آشنایی حوالی بهمن؛ من، اومدم پیوست لینک گروه دادم.
+
+اولین آشنایی خاص، ساعت ۲۳:۱۲ دقیقه ی شب، وقتی که گفتی بله، قربون تو برم چشم خوشگله ❤️</p>
+    </div>
+
+    <div class="story-card">
+        <h3>اولین خاطره خاص</h3>
+        <p>خاطره‌ی خاص اون شبی که یه عکس غیرمنتظره فرستادی و حسابی غافلگیر شدم!
+
+خاطره‌ی خاص واسه من، وقتیه که عکس از ریشم دادم قربون‌صدقه رفتی، دلم رفت دورت بگردم ❤️</p>
+    </div>
+
+    <div class="story-card">
+        <h3>امروز</h3>
+        <p>امروز می‌خوام بخورمت 😂❤️</p>
+    </div>
+</section>
+
+<!-- روزشمار -->
+<section>
+    <h2 class="section-title">⏳ زمان قصه‌ی ما</h2>
+
+    <div class="counter">
+        <div class="counter-number" id="days">۰</div>
+        <div class="counter-label">روز از شروع قصه‌ی ما گذشته ❤️</div>
+
+        <div class="counter-details">
+            <div class="time-unit">
+                <strong id="hours">۰</strong>
+                ساعت
+            </div>
+            <div class="time-unit">
+                <strong id="minutes">۰</strong>
+                دقیقه
+            </div>
+            <div class="time-unit">
+                <strong id="seconds">۰</strong>
+                ثانیه
+            </div>
+        </div>
+
+        <p style="margin-top:15px;color:#cbb6d7">
+            شروع قصه: ۱ اسفند ۱۴۰۴ 🫶
+        </p>
+    </div>
+</section>
+
+<!-- گالری -->
+<section>
+    <h2 class="section-title">📸 قاب‌های دونفره‌ی ما</h2>
+
+    <div class="gallery">
+        <div class="photo-placeholder">عکس اول ما ❤️</div>
+        <div class="photo-placeholder">یه خاطره قشنگ 🐥</div>
+        <div class="photo-placeholder">قاب بعدی ما 💗</div>
+        <div class="photo-placeholder">ادامه‌ی داستان ما ✨</div>
+    </div>
+</section>
+
+<!-- موزیک -->
+<section>
+    <h2 class="section-title">🎵 آهنگ مخصوص ما</h2>
+
+    <p style="text-align:center;color:#e5cde2">
+        یه آهنگ که با شنیدنش یاد هم بیفتیم ❤️
+    </p>
+
+    <audio id="music" controls style="width:100%;margin-top:15px">
+        <source src="music/song.mp3" type="audio/mpeg">
+        مرورگر شما از پخش این فایل پشتیبانی نمی‌کند.
+    </audio>
+</section>
+
 <footer>
- ساخته شده توسط حسی اشک ( بخوریمت خانومی)
- <br>
- با عشق، برای مبینا ❤️
+    ساخته شده توسط حسی اشک ( بخوریمت خانومی)
+    <br>
+    برای مبینای من ❤️🐥
 </footer>
 
 </div>
 
 <script>
 
-function enterWorld(){
- document.getElementById("intro").style.display="none";
- document.getElementById("world").style.display="block";
- window.scrollTo(0,0);
+function enterSite() {
+    document.getElementById("intro").classList.add("hidden");
+    document.getElementById("main").classList.remove("hidden");
+    window.scrollTo(0,0);
 }
 
-function toggleBox(box){
- box.classList.toggle("open");
+function toggleMessage(id) {
+    const box = document.getElementById(id);
+    box.classList.toggle("show");
 }
 
-function birthday(){
- document.getElementById("surprise").style.display="block";
+const reasons = [
+    "تو سفیدی",
+    "تو جیگری",
+    "تو گل بابونه دوسداری",
+    "تو ریشمو دوسداری",
+    "کمر باریکی",
+    "آشپزی بلدی",
+    "بناب باهات بخورم",
+    "خودتو بخورم",
+    "جوجه‌ای",
+    "وفاداری بهم",
+    "مبینا خانوم من آدم تربیت‌پذیری‌ام؛ مثل یه مامان تربیتم کن، ولم نکن باشه؟!",
+    "صدات آرامش داره، نرمه مخملیه",
+    "هرشب بوسم می‌کنی غر نمی‌زنی",
+    "شب بخیر بهم میگی",
+    "خوشم میاد ازت، دلیل نمیخاد که",
+    "عینک داری",
+    "چون FBI منی",
+    "اهنگات قشنگیه",
+    "اینقدری بهم حس آرامش میدی که وقتی بهم پیام ام نمی‌دیم، بازم احساس نمیکنم ولم کنی، این خیلی مهمه..",
+    "مامانیمی",
+    "پینکی پینکی😔🔥🔥🔥"
+];
+
+const reasonsContainer = document.getElementById("reasons");
+
+reasons.forEach((reason, index) => {
+    const button = document.createElement("button");
+    button.className = "reason";
+    button.innerHTML = `${index + 1} ❤️ <span>${reason}</span>`;
+
+    button.onclick = () => {
+        button.classList.toggle("open");
+    };
+
+    reasonsContainer.appendChild(button);
+});
+
+// روزشمار از ۱ اسفند ۱۴۰۴
+// تاریخ میلادی معادل: ۲۰ فوریه ۲۰۲۶
+function updateCounter() {
+    const start = new Date(2026, 1, 20, 0, 0, 0);
+    const now = new Date();
+
+    let diff = now - start;
+
+    if (diff < 0) diff = 0;
+
+    const totalSeconds = Math.floor(diff / 1000);
+
+    const days = Math.floor(totalSeconds / 86400);
+    const hours = Math.floor((totalSeconds % 86400) / 3600);
+    const minutes = Math.floor((totalSeconds % 3600) / 60);
+    const seconds = totalSeconds % 60;
+
+    document.getElementById("days").textContent = days.toLocaleString("fa-IR");
+    document.getElementById("hours").textContent = hours.toLocaleString("fa-IR");
+    document.getElementById("minutes").textContent = minutes.toLocaleString("fa-IR");
+    document.getElementById("seconds").textContent = seconds.toLocaleString("fa-IR");
 }
 
-function musicMessage(){
- document.getElementById("music-note").style.display="block";
-}
-
-const reasons=document.getElementById("reasons");
-
-for(let i=1;i<=21;i++){
- const box=document.createElement("button");
- box.className="reason";
- box.innerHTML=`<b>دلیل ${i} 💗</b><span>این دلیل را بعداً با حرف‌های خودت پر می‌کنیم.</span>`;
- box.onclick=function(event){
-  event.stopPropagation();
-  box.classList.toggle("open");
- };
- reasons.appendChild(box);
-}
+updateCounter();
+setInterval(updateCounter, 1000);
 
 </script>
 
