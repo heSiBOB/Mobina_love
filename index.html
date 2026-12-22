@@ -16,10 +16,11 @@
 
 body {
     font-family: 'Vazirmatn', sans-serif;
-    background: #080817;
+    background: #17152e;
     color: #fff;
     line-height: 2;
     overflow-x: hidden;
+    transition: background .7s ease;
 }
 
 body::before {
@@ -27,8 +28,9 @@ body::before {
     position: fixed;
     inset: 0;
     background:
-      radial-gradient(circle at 20% 20%, #48215c55, transparent 35%),
-      radial-gradient(circle at 80% 70%, #9b245544, transparent 35%);
+      radial-gradient(circle at 15% 15%, #ff79b855, transparent 35%),
+      radial-gradient(circle at 85% 75%, #8d79ff55, transparent 35%),
+      radial-gradient(circle at 50% 50%, #42d9d055, transparent 45%);
     z-index: -2;
 }
 
@@ -39,10 +41,10 @@ body::before {
     z-index: -1;
     background-image:
       radial-gradient(white 1px, transparent 1px),
-      radial-gradient(#e9a9ff 1px, transparent 1px);
+      radial-gradient(#ffd4ef 1px, transparent 1px);
     background-size: 90px 90px, 130px 130px;
     animation: stars 35s linear infinite;
-    opacity: .35;
+    opacity: .4;
 }
 
 @keyframes stars {
@@ -59,6 +61,8 @@ button {
     display: none !important;
 }
 
+/* صفحه ورود */
+
 #intro {
     min-height: 100vh;
     display: flex;
@@ -67,11 +71,15 @@ button {
     align-items: center;
     text-align: center;
     padding: 25px;
+    background:
+      radial-gradient(circle at top, #ff9ecb44, transparent 45%),
+      linear-gradient(145deg, #28183f, #57264f, #25204b);
 }
 
 .intro-heart {
     font-size: 75px;
     animation: heartbeat 1.5s infinite;
+    filter: drop-shadow(0 0 18px #ff8acb);
 }
 
 @keyframes heartbeat {
@@ -81,18 +89,27 @@ button {
 
 #intro h1 {
     font-size: clamp(32px, 8vw, 55px);
-    color: #ffb6d9;
+    color: #ffcae5;
     margin: 15px 0;
+    text-shadow: 0 0 25px #ff7fbd88;
 }
 
 #intro p {
-    color: #d7c6e7;
+    color: #f4d8f1;
     font-size: 14px;
 }
 
+.welcome {
+    margin-top: 22px;
+    color: #ffe0f0;
+    font-size: 19px;
+    font-weight: 700;
+    text-shadow: 0 0 15px #ff9ecb;
+}
+
 .signature {
-    margin-top: 35px;
-    color: #e8c3d8;
+    margin-top: 25px;
+    color: #f5d5e9;
     font-size: 13px;
     max-width: 400px;
 }
@@ -100,12 +117,29 @@ button {
 .primary-btn {
     margin-top: 30px;
     padding: 13px 28px;
-    border: 1px solid #f5b5d5;
+    border: 1px solid #ffd0e9;
     border-radius: 30px;
     color: white;
-    background: linear-gradient(135deg, #9b3b76, #59336f);
-    box-shadow: 0 0 25px #e75ca555;
+    background: linear-gradient(135deg, #ed72b2, #8959c9);
+    box-shadow: 0 0 25px #e75ca577;
     font-size: 15px;
+    transition: .3s;
+}
+
+.primary-btn:hover {
+    transform: scale(1.06);
+    box-shadow: 0 0 35px #ff9acb;
+}
+
+/* صفحه اصلی */
+
+#main {
+    animation: mainAppear .8s ease;
+}
+
+@keyframes mainAppear {
+    from { opacity: 0; }
+    to { opacity: 1; }
 }
 
 header {
@@ -114,12 +148,13 @@ header {
 }
 
 header h1 {
-    color: #ffb8d7;
+    color: #ffb8df;
     font-size: clamp(30px, 7vw, 45px);
+    text-shadow: 0 0 20px #ed79bd66;
 }
 
 header p {
-    color: #cdbbdc;
+    color: #b9f4ee;
     font-size: 14px;
 }
 
@@ -127,16 +162,16 @@ section {
     width: min(900px, 92%);
     margin: 25px auto;
     padding: 25px 20px;
-    border: 1px solid #ffffff17;
+    border: 1px solid #b9a5ff33;
     border-radius: 22px;
-    background: #ffffff09;
+    background: linear-gradient(145deg, #ffffff13, #b18cff0b);
     backdrop-filter: blur(12px);
     box-shadow: 0 10px 40px #00000030;
 }
 
 .section-title {
     text-align: center;
-    color: #ffb6d8;
+    color: #ffc0e2;
     font-size: 23px;
     margin-bottom: 20px;
 }
@@ -144,30 +179,41 @@ section {
 .letter {
     white-space: pre-line;
     text-align: center;
-    color: #f3e5f1;
+    color: #f8eafa;
     font-size: 15px;
     line-height: 2.5;
 }
 
+/* جعبه‌های مخفی */
+
 .box-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-    gap: 14px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
 }
 
 .secret-box {
-    border: 1px solid #d88cb955;
-    border-radius: 16px;
-    padding: 20px 12px;
-    background: linear-gradient(145deg, #542d5d88, #25203d);
+    position: relative;
+    min-height: 90px;
+    border: 1px solid #f2a6d477;
+    border-radius: 20px;
+    padding: 18px 12px;
+    background: linear-gradient(145deg, #a64c91, #57418f);
     color: white;
-    font-size: 15px;
-    transition: .3s;
+    font-size: 14px;
+    font-weight: 600;
+    box-shadow: 0 7px 18px #00000025;
+    transition: .3s ease;
 }
 
 .secret-box:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 0 22px #d45e9c55;
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px #ed8bc755;
+    border-color: #ffd2ed;
+}
+
+.secret-box:active {
+    transform: scale(.97);
 }
 
 .message {
@@ -175,20 +221,42 @@ section {
     white-space: pre-line;
     text-align: center;
     line-height: 2.4;
-    padding: 20px 10px 5px;
-    color: #f8ddeb;
+    padding: 22px 18px;
+    margin-top: 18px;
+    border: 1px solid #f3a9d566;
+    border-radius: 18px;
+    background: linear-gradient(135deg, #402d60, #713d70);
+    color: #fff0fa;
     font-size: 14px;
+    box-shadow: inset 0 0 25px #f59bd311;
+}
+
+.message h3 {
+    color: #ffd0e8;
+    margin-bottom: 18px;
 }
 
 .message.show {
     display: block;
-    animation: appear .5s ease;
+    animation: appear .4s ease;
 }
 
 @keyframes appear {
     from { opacity: 0; transform: translateY(10px); }
     to { opacity: 1; transform: translateY(0); }
 }
+
+.quote {
+    margin-top: 20px;
+    padding: 17px 14px;
+    border-right: 3px solid #ffb4d8;
+    border-radius: 12px;
+    background: #ffffff12;
+    color: #ffe0ef;
+    font-style: italic;
+}
+
+/* ۲۱ دلیل */
 
 .reasons {
     display: grid;
@@ -199,11 +267,16 @@ section {
 .reason {
     min-height: 75px;
     padding: 12px;
-    border: 1px solid #e8a4c455;
+    border: 1px solid #e8a4c477;
     border-radius: 14px;
-    background: #392344;
+    background: linear-gradient(145deg, #754b87, #42346d);
     color: #fff;
     font-size: 14px;
+    transition: .3s;
+}
+
+.reason:hover {
+    background: linear-gradient(145deg, #a65391, #59428d);
 }
 
 .reason span {
@@ -216,11 +289,13 @@ section {
     display: block;
 }
 
+/* داستان */
+
 .story-card {
     border-right: 3px solid #e58dbb;
     padding: 12px 15px;
     margin: 18px 0;
-    background: #ffffff08;
+    background: #ffffff0d;
     border-radius: 10px;
 }
 
@@ -235,6 +310,8 @@ section {
     font-size: 14px;
     white-space: pre-line;
 }
+
+/* روزشمار */
 
 .counter {
     text-align: center;
@@ -263,7 +340,7 @@ section {
     min-width: 65px;
     padding: 10px;
     border-radius: 12px;
-    background: #ffffff10;
+    background: #ffffff14;
 }
 
 .time-unit strong {
@@ -271,6 +348,8 @@ section {
     color: #ffb6d9;
     font-size: 20px;
 }
+
+/* گالری */
 
 .gallery {
     display: grid;
@@ -285,8 +364,8 @@ section {
     display: flex;
     justify-content: center;
     align-items: center;
-    color: #cdb5d4;
-    background: #ffffff08;
+    color: #e8cce8;
+    background: #ffffff0d;
     text-align: center;
     padding: 10px;
 }
@@ -320,8 +399,18 @@ section {
 footer {
     text-align: center;
     padding: 35px 15px;
-    color: #d7b6d0;
+    color: #f0c5df;
     font-size: 13px;
+}
+
+@media (max-width: 500px) {
+    .box-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .secret-box {
+        min-height: 75px;
+    }
 }
 </style>
 </head>
@@ -331,10 +420,15 @@ footer {
 <div class="stars"></div>
 
 <!-- صفحه ورود -->
+
 <div id="intro">
     <div class="intro-heart">❤️</div>
     <h1>دنیای مبینا</h1>
     <p>یه گوشه‌ی کوچیک از دنیای من، برای تو...</p>
+
+    <div class="welcome">
+        خوشامدی راپونزل خانوم 💗
+    </div>
 
     <div class="signature">
         ساخته شده توسط اشک و خر شما
@@ -347,6 +441,7 @@ footer {
 </div>
 
 <!-- محتوای اصلی -->
+
 <div id="main" class="hidden">
 
 <header>
@@ -355,6 +450,7 @@ footer {
 </header>
 
 <!-- نامه -->
+
 <section>
     <h2 class="section-title">💌 نامه‌ای برای تو</h2>
 
@@ -370,6 +466,7 @@ footer {
 </section>
 
 <!-- جعبه‌های مخفی -->
+
 <section>
     <h2 class="section-title">🎁 جعبه‌های مخفی</h2>
 
@@ -403,32 +500,48 @@ footer {
     </div>
 
     <div id="miss" class="message">
+
 مبینا خانوم، مبینا خاتون،
 
 هروقت خر بازی در آوردم قهر بودیم، کافیه یه اشاره کنی اون گیفتو بفرستی من میام میشم سگت، قربونتم میرم و معذرت میخام ازت بابت کارم.
 
 دلتنگ نباش بوس بده🫶🐥
+
+        <div class="quote">
+            شازده کوچولو:
+
+            گل من گاهی بداخلاق و کم حوصله و مغرور بود؛اما ماندنی بود
+
+            این ماندنش بود که اورا تبدیل به گل من کرده بود...
+        </div>
     </div>
 
     <div id="happy" class="message">
+
 منم خوشحال میشم اگه بوس ویدیو مسیجی بدی خانومی
+
     </div>
 
     <div id="secret" class="message">
+
 وقتی توی گروه اومدی و هی کل کل میشد و هی پشتت درمیومدم، یه روزی تو مدرسه دوستام میگفتن تورو از گروه حذف کنیم آرامش بیاد، نذاشتم ، حتی یه بار بهم گفتن حسام چرا کسلیسی ، و خب یکم دعوامون شد کسلیسیاشونو‌ آوردم جلوشون فهموندم کارم کسلیسی نیست اونا بدجوری الکی دعوا میگیرن، خانوم خوشگله
+
     </div>
 
     <div id="surprise" class="message">
+
 خانوم خوشگله! فکر کردی همه‌ی سورپرایزها همین بود؟ هنوز کلی خاطره و اتفاق قشنگ مونده که باید با هم بسازیم. این دنیا تازه شروع شده...
 
 سورپرایز خوشگلارو گذاشتم وقتی بیام پیشت، دو سه تا طلب داری ازم، یادم نمیره، این محدودیت جغرافیایی نمی‌ذاره کار زیادی بکنم.
 
 به محض اینکه پام برسه تهران میخورمت! 😂❤️🐥
+
     </div>
 
 </section>
 
 <!-- داستان ما -->
+
 <section>
     <h2 class="section-title">📖 داستان ما</h2>
 
@@ -453,6 +566,7 @@ footer {
 </section>
 
 <!-- روزشمار -->
+
 <section>
     <h2 class="section-title">⏳ زمان قصه‌ی ما</h2>
 
@@ -465,10 +579,12 @@ footer {
                 <strong id="hours">۰</strong>
                 ساعت
             </div>
+
             <div class="time-unit">
                 <strong id="minutes">۰</strong>
                 دقیقه
             </div>
+
             <div class="time-unit">
                 <strong id="seconds">۰</strong>
                 ثانیه
@@ -482,6 +598,7 @@ footer {
 </section>
 
 <!-- گالری -->
+
 <section>
     <h2 class="section-title">📸 قاب‌های دونفره‌ی ما</h2>
 
@@ -494,6 +611,7 @@ footer {
 </section>
 
 <!-- موزیک -->
+
 <section>
     <h2 class="section-title">🎵 آهنگ مخصوص ما</h2>
 
@@ -502,7 +620,7 @@ footer {
     </p>
 
     <audio id="music" controls style="width:100%;margin-top:15px">
-        <source src="music/song.mp3" type="audio/mpeg">
+        <source src="4_5771767551344253731.mp3" type="audio/mpeg">
         مرورگر شما از پخش این فایل پشتیبانی نمی‌کند.
     </audio>
 </section>
@@ -524,8 +642,16 @@ function enterSite() {
 }
 
 function toggleMessage(id) {
-    const box = document.getElementById(id);
-    box.classList.toggle("show");
+    const selected = document.getElementById(id);
+    const wasOpen = selected.classList.contains("show");
+
+    document.querySelectorAll(".message").forEach(message => {
+        message.classList.remove("show");
+    });
+
+    if (!wasOpen) {
+        selected.classList.add("show");
+    }
 }
 
 const reasons = [
@@ -568,6 +694,7 @@ reasons.forEach((reason, index) => {
 
 // روزشمار از ۱ اسفند ۱۴۰۴
 // تاریخ میلادی معادل: ۲۰ فوریه ۲۰۲۶
+
 function updateCounter() {
     const start = new Date(2026, 1, 20, 0, 0, 0);
     const now = new Date();
@@ -596,4 +723,3 @@ setInterval(updateCounter, 1000);
 
 </body>
 </html>
-
